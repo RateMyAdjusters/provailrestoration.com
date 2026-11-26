@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import VisitTracker from './_components/visit-tracker'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://provailrestoration.com'),
@@ -161,7 +162,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <VisitTracker />
+      </body>
     </html>
   )
 }
